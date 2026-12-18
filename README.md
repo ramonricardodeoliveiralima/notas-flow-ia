@@ -10,7 +10,7 @@ Protótipo local para converter tabelas comerciais em PDF em dados estruturados 
 4. A validação registra evidências e sinaliza informações para conferência humana.
 5. A exportação final gera uma aba `Dados_Comerciais` depois que as pendências são revisadas.
 
-O protótipo não usa GPT, Claude ou Gemini no processamento. O exemplo fornecido no case é fictício. O resultado demonstra o fluxo em um documento, não cobertura universal de fornecedores ou layouts.
+O protótipo não usa GPT, Claude ou Gemini no processamento. O arquivo em `examples/tabela_precos_ficticia.pdf` é a amostra fictícia do case, sem dados de fornecedor real. O resultado demonstra o fluxo em um documento, não cobertura universal de fornecedores ou layouts.
 
 ## Requisitos
 
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Abra `http://localhost:8501`. Para isolar um teste do banco SQLite padrão, defina antes `PRICEFLOW_DB_PATH`, por exemplo:
+Abra `http://localhost:8501`. Envie `examples/tabela_precos_ficticia.pdf` para testar o fluxo. Para isolar um teste do banco SQLite padrão, defina antes `PRICEFLOW_DB_PATH`, por exemplo:
 
 ```powershell
 $env:PRICEFLOW_DB_PATH = Join-Path $env:TEMP 'notas_flow_teste.db'
@@ -44,6 +44,7 @@ $env:PRICEFLOW_DB_PATH = Join-Path $env:TEMP 'notas_flow_teste.db'
 - `validation_service.py`, `review_service.py`: validação e decisões humanas.
 - `database/`: conexão e schema SQLite.
 - `excel_exporter.py`: montagem da planilha XLSX.
+- `examples/`: amostra fictícia do case.
 - `tests/`: testes automatizados.
 - `docs/`: case, guias e materiais de apoio.
 
